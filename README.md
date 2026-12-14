@@ -10,6 +10,45 @@ A static, file-level dependency map of a Git repository, built for coding agents
 
 > Status: **early, but used on real repos**. Supports TypeScript/JavaScript, Python, Rust, Tauri and Markdown. Other languages appear as files, without relations; run `bench` to see what the map covers in your repo.
 
+## Install
+
+Requirements: **Node.js 22 or newer** and **Git**. Nothing else; the package has no dependencies.
+
+**1. Get the CLI.** Either run it on demand with `npx` (nothing installed):
+
+```bash
+npx @jantgg/knowledge-map bench
+```
+
+or install it once and use the `knowledge-map` command everywhere:
+
+```bash
+npm install -g @jantgg/knowledge-map
+knowledge-map bench
+```
+
+**2. Give it to your agent (optional).** The package ships a skill that tells Claude Code when and how to use the map. Copy it for all your projects:
+
+```bash
+mkdir -p ~/.claude/skills/knowledge-map
+curl -fsSL https://raw.githubusercontent.com/jantgg/knowledge-map/main/skill/knowledge-map/SKILL.md -o ~/.claude/skills/knowledge-map/SKILL.md
+```
+
+or, if you installed it globally, `cp -r "$(npm root -g)/@jantgg/knowledge-map/skill/knowledge-map" ~/.claude/skills/`. For a single project, put it in that repo's `.claude/skills/` instead. Other agents can read the same file as plain instructions.
+
+**3. Use it** from any folder inside a Git checkout:
+
+```bash
+knowledge-map bench                       # what would the map understand here? (writes nothing)
+knowledge-map build                       # build the graph (into ~/.cache, not your repo)
+knowledge-map impact "src/api.ts" --depth all --limit all --paths --code   # everything that depends on it
+knowledge-map impact --changed --code     # before committing: what your edits affect and which tests to run
+```
+
+With `npx`, write `npx @jantgg/knowledge-map` instead of `knowledge-map`.
+
+**Uninstall:** `npm uninstall -g @jantgg/knowledge-map`, delete `~/.claude/skills/knowledge-map`, and delete the cache at `~/.cache/knowledge-map/`. Nothing else was written anywhere.
+
 ## Why this and not graphify?
 
 [graphify](https://github.com/Graphify-Labs/graphify) is the best-known knowledge-graph skill for coding agents, and it does much more: about 40 languages, functions and calls, clustering, an HTML view, and an LLM pass that turns docs, PDFs, images and video into concepts. knowledge-map does one narrow thing: **which file depends on which file**, exactly, with nothing leaving your machine and nothing written into your repo.
@@ -42,26 +81,6 @@ You do not need to rewrite your docs, add front matter or adopt a wiki syntax. O
 - **No LLM in the loop.** Nothing is summarized or embedded. The graph holds file paths, content hashes, edge types and line numbers (plus Tauri command names and unresolved import specifiers in diagnostics), never your source text.
 - **Nothing in your repo by default.** The graph lives in `~/.cache/knowledge-map/` (or `$KNOWLEDGE_MAP_CACHE`). Delete that folder and no trace is left.
 - **Auditable.** Zero dependencies and about 1,400 lines of plain JavaScript you can read in one sitting.
-
-## Quick start
-
-Run it with `npx` from any folder inside a Git checkout (Node ≥ 22):
-
-```bash
-npx @jantgg/knowledge-map bench     # what would the map understand here? (writes nothing)
-npx @jantgg/knowledge-map build     # build the graph (into ~/.cache, not your repo)
-npx @jantgg/knowledge-map impact "src/api.ts" --depth all --limit all --paths --code   # everything that depends on it
-npx @jantgg/knowledge-map impact --changed --code    # before committing: what your edits affect and which tests to run
-```
-
-Or install it once and use the `knowledge-map` command:
-
-```bash
-npm install -g @jantgg/knowledge-map
-knowledge-map bench
-```
-
-To give it to Claude Code, copy the skill: `cp -r "$(npm root -g)/@jantgg/knowledge-map/skill/knowledge-map" ~/.claude/skills/`.
 
 ## Is it worth it?
 
