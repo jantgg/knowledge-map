@@ -215,6 +215,10 @@ Limits are 8 MiB, 5000 nodes and 20000 edges. Field names are frozen for v1, inc
   - A Tauri app (about 1800 files): 99.8% resolved, about 0.5 s.
   - [full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) (FastAPI backend + React/TS frontend, 180 files): 375 imports, 100% resolved, about 45 ms. The 79 Python edges match an independent `ast`-based resolver: 75 of 75 checked, plus one file using Python 3.14 syntax that the 3.9 oracle cannot parse.
 
+## Contributing
+
+Issues and pull requests are welcome; every change is reviewed by the maintainer before it lands on `main`. Changes must keep the core promises: zero runtime dependencies, no network, no execution of repository code, and nothing written into the repository by default. Run `npm test` before opening a pull request. Security issues go through private reporting, see [SECURITY.md](SECURITY.md). Release notes live in [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 [AGPL-3.0-only](LICENSE). You can use it freely on any repository; the graphs it produces are yours. If you modify it and offer it to others, including over a network, you must share your changes under the same license.

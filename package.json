@@ -10,7 +10,8 @@
     "bin",
     "src",
     "skill",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=22"
