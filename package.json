@@ -1,0 +1,46 @@
+{
+  "name": "@jantgg/knowledge-map",
+  "version": "0.1.0",
+  "description": "Read-only static dependency map of a git repository for coding agents. Zero dependencies, writes nothing into the repo by default.",
+  "type": "module",
+  "bin": {
+    "knowledge-map": "bin/knowledge-map.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skill",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.mjs"
+  },
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "dependency-graph",
+    "code-map",
+    "impact-analysis",
+    "coding-agents",
+    "claude-code",
+    "agent-skill",
+    "static-analysis",
+    "typescript",
+    "python",
+    "rust",
+    "tauri"
+  ],
+  "homepage": "https://github.com/jantgg/knowledge-map#readme",
+  "bugs": {
+    "url": "https://github.com/jantgg/knowledge-map/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jantgg/knowledge-map.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
